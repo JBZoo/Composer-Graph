@@ -183,10 +183,14 @@ final class ComposerGraph
                 throw new \RuntimeException("Directory \"{$htmlDir}\" was not created");
             }
 
-            \file_put_contents($htmlPath, $this->graphWrapper->renderHtml([
+            $html = $this->graphWrapper->renderHtml([
                 'version' => '8.6.0',
                 'title'   => $main->getName() . ' - Graph of Dependencies',
-            ]));
+            ]);
+
+            if (\file_put_contents($htmlPath, $html) === false) {
+                throw new \RuntimeException("File \"{$htmlPath}\" was not written");
+            }
 
             return $htmlPath;
         }
