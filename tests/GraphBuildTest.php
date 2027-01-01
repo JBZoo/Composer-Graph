@@ -19,6 +19,7 @@ namespace JBZoo\PHPUnit;
 use JBZoo\ComposerGraph\Collection;
 use JBZoo\ComposerGraph\ComposerGraph;
 use JBZoo\Utils\Env;
+use Symfony\Component\Process\Exception\ProcessFailedException;
 
 use function JBZoo\Data\json;
 
@@ -49,6 +50,15 @@ class GraphBuildTest extends AbstractGraphTestCase
             'show-package-versions' => null,
             'show-link-versions'    => null,
         ], __FUNCTION__));
+    }
+
+    public function testFailsIfReportIsNotWritten(): void
+    {
+        $this->expectException(ProcessFailedException::class);
+        $this->expectExceptionMessage('File "tests" was not written');
+
+        // The output path is an existing directory, so the file can't be created.
+        $this->taskReal(['root' => 'tests/fixtures/testSimpleDeps', 'output' => 'tests']);
     }
 
     public function testSimpleDeps(): void
