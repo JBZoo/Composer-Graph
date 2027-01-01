@@ -1,0 +1,12 @@
+{
+    "packages"     : [],
+    "packages-dev" : [
+        {
+            "name"    : "test/dev-lib",
+            "version" : "1.0.0",
+            "require" : {
+                "composer-runtime-api" : "^2.0"
+            }
+        }
+    ]
+}

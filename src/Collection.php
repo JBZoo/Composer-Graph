@@ -53,10 +53,6 @@ final class Collection
             'tags'    => [Package::PHP, Package::HAS_META],
         ]);
 
-        $this->add('composer-runtime-api', [
-            'tags' => [Package::COMPOSER_API, Package::HAS_META],
-        ]);
-
         $this->add((string)$this->composerFile->get('name'), [
             'version'     => $istTest ? null : Helper::getGitVersion(),
             'require'     => $this->composerFile->get('require'),
@@ -115,6 +111,9 @@ final class Collection
                 }
             }
         }
+
+        $this->addScopeForMissingInLock($mainRequire, Package::REQUIRED);
+        $this->addScopeForMissingInLock($mainRequireDev, Package::REQUIRED_DEV);
     }
 
     public function getMain(): Package
@@ -136,6 +135,20 @@ final class Collection
         }
 
         throw new Exception("Package \"{$packageName} ({$packageAlias})\" not found in collection");
+    }
+
+    /**
+     * Composer never lists platform packages (composer-runtime-api, php-64bit, ...) and virtual ones
+     * (psr/log-implementation, ...) in the lock file, so the scope of direct ones is known only from composer.json.
+     */
+    private function addScopeForMissingInLock(array $packageNames, string $scope): void
+    {
+        foreach ($packageNames as $packageName) {
+            $package = $this->getByName((string)$packageName);
+            if (!$package->isPlatform() && !$package->isTag(Package::REQUIRED)) {
+                $package->addTags([$scope]);
+            }
+        }
     }
 
     private function add(string $packageName, array $packageMeta): void

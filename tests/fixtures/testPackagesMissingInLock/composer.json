@@ -1,0 +1,15 @@
+{
+    "name"        : "test/main",
+
+    "require"     : {
+        "composer-plugin-api"    : "^2.0",
+        "composer-runtime-api"   : "^2.0",
+        "php-64bit"              : "^8.3",
+        "psr/log-implementation" : "^3.0"
+    },
+
+    "require-dev" : {
+        "composer"     : "^2.0",
+        "test/dev-lib" : "^1.0"
+    }
+}
