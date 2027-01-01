@@ -53,6 +53,10 @@ final class Collection
             'tags'    => [Package::PHP, Package::HAS_META],
         ]);
 
+        $this->add('composer-runtime-api', [
+            'tags' => [Package::COMPOSER_API, Package::HAS_META],
+        ]);
+
         $this->add((string)$this->composerFile->get('name'), [
             'version'     => $istTest ? null : Helper::getGitVersion(),
             'require'     => $this->composerFile->get('require'),

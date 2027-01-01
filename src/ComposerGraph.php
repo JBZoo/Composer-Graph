@@ -301,7 +301,7 @@ final class ComposerGraph
         }
 
         if ($package->isTag(Package::DIRECT)) {
-            if ($package->isTag(Package::REQUIRED) || $package->isTag(Package::SUGGEST)) {
+            if ($package->isTag(Package::REQUIRED) || $package->isTag(Package::SUGGEST) || $package->isComposerApi()) {
                 return $this->graphRequire;
             }
 
