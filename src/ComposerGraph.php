@@ -22,7 +22,6 @@ use JBZoo\MermaidPHP\Link;
 use JBZoo\MermaidPHP\Node;
 
 use function JBZoo\Data\data;
-use function JBZoo\Utils\bool;
 
 /**
  * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
@@ -178,36 +177,6 @@ final class ComposerGraph
         if ($format === self::FORMAT_HTML) {
             $htmlPath = (string)$this->params->get('output-path');
 
-            $headerKeys = \array_filter(
-                \array_keys(
-                    $this->params->getArrayCopy(),
-                    static fn (string $key): bool => \in_array(
-                        $key,
-                        ['php', 'ext', 'dev', 'suggest', 'link-version', 'lib-version'],
-                        true,
-                    ),
-                    true,
-                ),
-            );
-
-            /**
-             * @psalm-suppress InvalidArgument
-             * @phpstan-ignore-next-line
-             */
-            $headerKeys = \array_reduce($headerKeys, function (array $acc, string $key): array {
-                if (bool($this->params->get($key))) {
-                    $acc[] = $key;
-                }
-
-                return $acc;
-            }, []);
-
-            $titlePostfix = '';
-            if (\count($headerKeys) > 0) {
-                $flags        = \implode(' / ', $headerKeys);
-                $titlePostfix = "\n<br><small><small>Flags: {$flags}</small></small>";
-            }
-
             $main    = $this->collection->getMain();
             $htmlDir = \dirname($htmlPath);
             if (!\is_dir($htmlDir) && !\mkdir($htmlDir, 0755, true) && !\is_dir($htmlDir)) {
@@ -216,7 +185,7 @@ final class ComposerGraph
 
             \file_put_contents($htmlPath, $this->graphWrapper->renderHtml([
                 'version' => '8.6.0',
-                'title'   => $main->getName() . ' - Graph of Dependencies' . $titlePostfix,
+                'title'   => $main->getName() . ' - Graph of Dependencies',
             ]));
 
             return $htmlPath;
