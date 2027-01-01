@@ -22,6 +22,7 @@ final class Package
     public const string DIRECT       = 'direct';
     public const string PHP          = 'php';
     public const string EXT          = 'ext';
+    public const string COMPOSER_API = 'composer-runtime-api';
     public const string REQUIRED     = 'require';
     public const string REQUIRED_DEV = 'require-dev';
     public const string SUGGEST      = 'suggest';
@@ -62,6 +63,10 @@ final class Package
             && (\is_dir("{$vendorDir}/{$this->name}") || \is_dir("{$vendorDir}/{$name}"))
         ) {
             $this->addTags([self::INSTALLED]);
+        }
+
+        if (Package::COMPOSER_API === $name) {
+            $this->addTags([self::COMPOSER_API]);
         }
     }
 
@@ -130,6 +135,11 @@ final class Package
     public function isPhpExt(): bool
     {
         return $this->isTag(self::EXT);
+    }
+
+    public function isComposerApi(): bool
+    {
+        return $this->isTag(self::COMPOSER_API);
     }
 
     public function isMain(): bool
