@@ -37,9 +37,6 @@ final class Build extends CliCommand
      */
     protected function configure(): void
     {
-        $required = InputOption::VALUE_REQUIRED;
-        $none     = InputOption::VALUE_NONE;
-
         if (!\defined('\IS_PHPUNIT_TEST')) {
             \define('\IS_PHPUNIT_TEST', false);
         }
@@ -49,16 +46,22 @@ final class Build extends CliCommand
             ->addOption(
                 'root',
                 'r',
-                $required,
+                InputOption::VALUE_REQUIRED,
                 'The path has to contain '
                 . '"composer.json" and "composer.lock" files',
                 './',
             )
-            ->addOption('output', 'o', $required, 'Path to html output.', './build/composer-graph.html')
+            ->addOption(
+                'output',
+                'o',
+                InputOption::VALUE_REQUIRED,
+                'Path to html output.',
+                './build/composer-graph.html',
+            )
             ->addOption(
                 'format',
                 'f',
-                $required,
+                InputOption::VALUE_REQUIRED,
                 'Output format. Available options: <info>' . \implode(',', [
                     ComposerGraph::FORMAT_HTML,
                     ComposerGraph::FORMAT_MERMAID,
@@ -68,7 +71,7 @@ final class Build extends CliCommand
             ->addOption(
                 'direction',
                 'D',
-                $required,
+                InputOption::VALUE_REQUIRED,
                 'Direction of graph. Available options: <info>' . \implode(',', [
                     Graph::LEFT_RIGHT,
                     Graph::TOP_BOTTOM,
@@ -77,16 +80,16 @@ final class Build extends CliCommand
                 ]) . '</info>',
                 Graph::LEFT_RIGHT,
             )
-            ->addOption('show-php', 'p', $none, 'Show PHP-node')
-            ->addOption('show-ext', 'e', $none, 'Show all ext-* nodes (PHP modules)')
-            ->addOption('show-dev', 'd', $none, 'Show all dev dependencies')
-            ->addOption('show-suggests', 's', $none, 'Show not installed suggests packages')
-            ->addOption('show-link-versions', 'l', $none, 'Show version requirements in links')
-            ->addOption('show-package-versions', 'P', $none, 'Show version of packages')
+            ->addOption('show-php', 'p', InputOption::VALUE_NONE, 'Show PHP-node')
+            ->addOption('show-ext', 'e', InputOption::VALUE_NONE, 'Show all ext-* nodes (PHP modules)')
+            ->addOption('show-dev', 'd', InputOption::VALUE_NONE, 'Show all dev dependencies')
+            ->addOption('show-suggests', 's', InputOption::VALUE_NONE, 'Show not installed suggests packages')
+            ->addOption('show-link-versions', 'l', InputOption::VALUE_NONE, 'Show version requirements in links')
+            ->addOption('show-package-versions', 'P', InputOption::VALUE_NONE, 'Show version of packages')
             ->addOption(
                 'abc-order',
                 'O',
-                $none,
+                InputOption::VALUE_NONE,
                 'Strict ABC ordering nodes in graph. '
                 . "It's fine tuning, sometimes it useful.",
             );
