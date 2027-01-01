@@ -73,6 +73,55 @@ class GraphBuildTest extends AbstractGraphTestCase
         ], __FUNCTION__));
     }
 
+    public function testPackagesMissingInLock(): void
+    {
+        isSame(\implode("\n", [
+            'graph LR;',
+            '    test__main ==> composer_plugin_api;',
+            '    test__main ==> composer_runtime_api;',
+            '    test__main ==> php_64bit;',
+            '    test__main ==> psr__log_implementation;',
+            '',
+            '    subgraph "Your Package"',
+            '        test__main("test/main");',
+            '    end',
+            '    subgraph "Required"',
+            '        composer_plugin_api(["* composer-plugin-api"]);',
+            '        composer_runtime_api(["* composer-runtime-api"]);',
+            '        php_64bit(["* php-64bit"]);',
+            '        psr__log_implementation(["* psr/log-implementation"]);',
+            '    end',
+        ]), $this->buildGraph([], 'testPackagesMissingInLock'));
+    }
+
+    public function testPackagesMissingInLockWithDev(): void
+    {
+        isSame(\implode("\n", [
+            'graph LR;',
+            '    test__dev_lib-->composer_runtime_api;',
+            '    test__main ==> composer;',
+            '    test__main ==> composer_plugin_api;',
+            '    test__main ==> composer_runtime_api;',
+            '    test__main ==> php_64bit;',
+            '    test__main ==> psr__log_implementation;',
+            '    test__main ==> test__dev_lib;',
+            '',
+            '    subgraph "Your Package"',
+            '        test__main("test/main");',
+            '    end',
+            '    subgraph "Required"',
+            '        composer_plugin_api(["* composer-plugin-api"]);',
+            '        composer_runtime_api(["* composer-runtime-api"]);',
+            '        php_64bit(["* php-64bit"]);',
+            '        psr__log_implementation(["* psr/log-implementation"]);',
+            '    end',
+            '    subgraph "Required Dev"',
+            '        composer(["* composer"]);',
+            '        test__dev_lib("test/dev-lib");',
+            '    end',
+        ]), $this->buildGraph(['show-dev' => null], 'testPackagesMissingInLock'));
+    }
+
     public function testNestedReq(): void
     {
         isSame(\implode("\n", [
