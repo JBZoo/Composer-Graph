@@ -30,7 +30,7 @@ jobs:
           ref: ${{ github.ref_name }}
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: 8.3
           tools: composer
@@ -42,7 +42,7 @@ jobs:
         run: ./build/composer-graph.phar build --help
 
       - name: Upload Phar to the release
-        uses: softprops/action-gh-release@v3
-        with:
-          files: ./build/composer-graph.phar
-          fail_on_unmatched_files: true
+        run: gh release upload "$TAG" ./build/composer-graph.phar --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
