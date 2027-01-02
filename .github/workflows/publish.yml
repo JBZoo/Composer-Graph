@@ -1,0 +1,48 @@
+#
+# JBZoo Toolbox - Composer-Graph.
+#
+# This file is part of the JBZoo Toolbox project.
+# For the full copyright and license information, please view the LICENSE
+# file that was distributed with this source code.
+#
+# @license    MIT
+# @copyright  Copyright (C) JBZoo.com, All rights reserved.
+# @see        https://github.com/JBZoo/Composer-Graph
+#
+
+name: Publish
+permissions:
+  contents: write
+
+on:
+  release:
+    types: [ published ]
+
+jobs:
+  phar:
+    name: Publish Phar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.3
+          tools: composer
+
+      - name: Build the project
+        run: make build --no-print-directory
+
+      - name: Trying to use the phar file
+        run: ./build/composer-graph.phar build --help
+
+      - name: Upload Phar to the release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ./build/composer-graph.phar
+          fail_on_unmatched_files: true

@@ -49,7 +49,7 @@ The project uses `jbzoo/toolbox-dev` which provides various code quality tools:
 ### Binary Entry Points
 - `composer-graph` - Shell script wrapper
 - `composer-graph.php` - Main PHP entry point
-- PHAR file is built for distribution
+- PHAR file is built for distribution; `.github/workflows/publish.yml` builds it and attaches it to a release when the release is published
 
 ## File Structure
 - `src/` - Main source code (PSR-4: JBZoo\ComposerGraph namespace)
